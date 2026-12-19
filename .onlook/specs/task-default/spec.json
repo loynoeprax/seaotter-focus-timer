@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 1,
+  "taskId": "task-default",
+  "title": "Main Task",
+  "version": 3,
+  "thesis": {
+    "id": "thesis",
+    "facet": "brief",
+    "text": "Align product logic, copy, architecture boundaries, and data invariants for \"Main Task\" before moving to the Design canvas.",
+    "locked": true,
+    "struck": false,
+    "aiAnswer": "Derived from task objective and workspace scan (index.html, server.mjs)."
+  },
+  "activeFacets": [
+    "brief",
+    "copy",
+    "arch",
+    "data"
+  ],
+  "items": [
+    {
+      "id": "bl-1",
+      "facet": "brief",
+      "text": "Execute timer controls (Start, Pause, Reset) and preset switches (25m Focus, 5m Short Break, 15m Long Break) immediately with a live MM:SS countdown, session counter, and clear inline feedback without blocking modal dialogs.",
+      "locked": false,
+      "struck": false,
+      "pin": 1,
+      "revised": true,
+      "oldText": "Execute primary user action immediately with clear inline feedback and no blocking modal dialog.",
+      "aiAnswer": "Aligned with Mark #1: integrates 25m Focus, 5m Short Break, 15m Long Break presets, live MM:SS countdown, session counter, and immediate non-blocking inline feedback."
+    },
+    {
+      "id": "bl-2",
+      "facet": "brief",
+      "text": "Preserve existing application state, routes, and unrelated components outside the task scope.",
+      "locked": true,
+      "struck": false,
+      "aiAnswer": "Protected scope verified against index.html."
+    },
+    {
+      "id": "bl-3",
+      "facet": "brief",
+      "text": "Surface deterministic idle, running, paused, completed, and invalid-preset states without silent failures, verified by Node unit tests (node --test).",
+      "locked": false,
+      "struck": false,
+      "revised": true,
+      "oldText": "Surface deterministic empty, loading, and validation states without silent failures.",
+      "aiAnswer": "Covers deterministic countdown states, zero-floor clamping, and native Node unit tests (node --test) for pure domain logic."
+    },
+    {
+      "id": "cp-1",
+      "facet": "copy",
+      "label": "Action",
+      "text": "Start / Pause / Reset · 25m Focus · 5m Short Break · 15m Long Break",
+      "locked": false,
+      "struck": false,
+      "revised": true,
+      "oldText": "Main Task",
+      "aiAnswer": "Concrete control and preset copy aligned with enterprise UI standards and Mark #1."
+    },
+    {
+      "id": "cp-2",
+      "facet": "copy",
+      "label": "Confirmed",
+      "text": "Focus session completed — session count updated",
+      "locked": false,
+      "struck": false,
+      "revised": true,
+      "oldText": "Changes saved and active",
+      "aiAnswer": "Concise inline completion confirmation without casual phrasing or blocking modals."
+    },
+    {
+      "id": "cp-3",
+      "facet": "copy",
+      "label": "Fallback",
+      "text": "Invalid timer preset — reverted to 25m Focus (25:00)",
+      "locked": false,
+      "struck": false,
+      "revised": true,
+      "oldText": "Unable to complete action — review highlighted fields",
+      "aiAnswer": "Deterministic fallback messaging when preset validation fails."
+    },
+    {
+      "id": "al-1",
+      "facet": "arch",
+      "label": "Ownership",
+      "text": "Isolate pure timer state machine, preset table, and MM:SS formatter in ES domain modules (src/domain/timer.mjs) imported by both index.html and Node unit tests (test/timer.test.mjs), with zero external runtime dependencies.",
+      "locked": false,
+      "struck": false,
+      "revised": true,
+      "oldText": "Keep UI state inside index.html view module; avoid introducing new runtime dependencies.",
+      "aiAnswer": "Follows locked Domain-First Layered Modules decision so browser UI and Node unit tests share one zero-dependency pure domain module."
+    },
+    {
+      "id": "al-2",
+      "facet": "arch",
+      "label": "Boundary",
+      "text": "Do not add mutating routes to server.mjs unless multi-tab persistence is approved.",
+      "locked": true,
+      "struck": false,
+      "aiAnswer": "Starter runtime serves static assets and reload events only."
+    },
+    {
+      "id": "al-3",
+      "facet": "arch",
+      "label": "Guard",
+      "text": "Apply idempotent transition and completion guards so rapid repeated clicks or duplicate zero-ticks emit only one telemetry event and increment completed_sessions once per focus cycle.",
+      "locked": false,
+      "struck": false,
+      "revised": true,
+      "oldText": "Apply idempotent interaction lock so rapid repeated clicks emit only one telemetry event.",
+      "aiAnswer": "Prevents duplicate session increments and telemetry records under rapid clicks or duplicate completion ticks."
+    },
+    {
+      "id": "dl-1",
+      "facet": "data",
+      "label": "Invariant",
+      "text": "Identifiers remain immutable once persisted and are never reused after removal.",
+      "locked": true,
+      "struck": false,
+      "aiAnswer": "Preserves referential consistency across revisions."
+    },
+    {
+      "id": "dl-2",
+      "facet": "data",
+      "label": "Retention",
+      "text": "Bound transient client TelemetryEvent ring buffers cleanly and store countdown durations in integer seconds to avoid drift and unbounded memory growth.",
+      "locked": false,
+      "struck": false,
+      "revised": true,
+      "oldText": "Bound transient client history buffers cleanly to avoid unbounded memory growth.",
+      "aiAnswer": "Caps memory overhead for long-running sessions and keeps integer-second MM:SS formatting exact."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "blk-brief-prose",
+      "facet": "brief",
+      "kind": "prose",
+      "title": "Product Narrative & Edge Cases",
+      "body": "This task delivers a minimalist Pomodoro **Focus Timer** under **Main Task** with clear scope boundaries before Design canvas work begins. All primary controls execute immediately with inline status feedback and zero blocking modal dialogs.\n\nSupported presets are **25m Focus** (`1500s`), **5m Short Break** (`300s`), and **15m Long Break** (`900s`), rendered through a live `MM:SS` countdown display (`tabular-nums`) and a monotonic **Focus Session Counter** that increments exactly once when a `25m Focus` interval completes at `00:00`.\n\nFollowing the locked **Domain-First Layered Modules** decision, pure countdown state transitions, preset validation, `MM:SS` formatting, and session counting live in a zero-dependency ES module (`src/domain/timer.mjs`) shared between the browser UI and native **Node unit tests** (`node --test`), while `server.mjs` remains strictly read-only.",
+      "collapsedByDefault": true,
+      "locked": false,
+      "struck": false,
+      "revised": true,
+      "aiAnswer": "Updated to align narrative and edge cases with Mark #1 Focus Timer scope while preserving locked invariants."
+    },
+    {
+      "id": "blk-brief-callout",
+      "facet": "brief",
+      "kind": "callout",
+      "title": "Scope & Verification Guardrails",
+      "tone": "constraint",
+      "body": "Presets (`25m Focus`, `5m Short Break`, `15m Long Break`), live `MM:SS` countdown, and the session counter are governed by pure domain logic verified via `node --test`, while preserving `server.mjs` as a read-only static host and keeping all locked invariants intact.",
+      "locked": false,
+      "struck": false,
+      "revised": true
+    },
+    {
+      "id": "blk-copy-matrix",
+      "facet": "copy",
+      "kind": "table",
+      "title": "State & Copy Matrix",
+      "columns": [
+        "State",
+        "Trigger",
+        "Primary Copy",
+        "Fallback"
+      ],
+      "rows": [
+        {
+          "id": "tr-1",
+          "cells": [
+            "Default",
+            "Initial load",
+            "Ready for input",
+            "Show neutral skeleton"
+          ],
+          "locked": true,
+          "struck": false,
+          "aiAnswer": "Locked baseline state for desktop and mobile viewports."
+        },
+        {
+          "id": "tr-2",
+          "cells": [
+            "Running",
+            "Start or Resume pressed",
+            "Focus countdown running (MM:SS)",
+            "Hold last valid MM:SS tick"
+          ],
+          "locked": false,
+          "struck": false,
+          "revised": true,
+          "oldCells": [
+            "Active",
+            "User submits action",
+            "Changes saved and active",
+            "Keep previous state"
+          ]
+        },
+        {
+          "id": "tr-3",
+          "cells": [
+            "Paused",
+            "Pause pressed",
+            "Countdown paused — resume anytime",
+            "Keep remaining seconds intact"
+          ],
+          "locked": false,
+          "struck": false,
+          "revised": true,
+          "oldCells": [
+            "Validation",
+            "Missing required input",
+            "Review highlighted fields",
+            "Disable primary CTA"
+          ]
+        },
+        {
+          "id": "tr-4",
+          "cells": [
+            "Completed",
+            "Countdown reaches 00:00",
+            "Focus session completed — session count updated",
+            "Prevent duplicate increment; offer break preset"
+          ],
+          "locked": false,
+          "struck": false,
+          "revised": true
+        },
+        {
+          "id": "tr-5",
+          "cells": [
+            "Preset Switch",
+            "25m / 5m / 15m preset selected",
+            "Preset active — ready to start",
+            "Revert to 25m Focus (25:00) on invalid preset"
+          ],
+          "locked": false,
+          "struck": false,
+          "revised": true
+        }
+      ],
+      "locked": false,
+      "struck": false
+    }
+  ],
+  "flowNodes": [
+    {
+      "id": "bf-1",
+      "facet": "brief",
+      "title": "Select Preset or Control",
+      "subtitle": "25m·5m·15m / start·pause·reset",
+      "kind": "flow",
+      "locked": false,
+      "struck": false,
+      "revised": true,
+      "aiAnswer": "Entry point for preset selection and timer controls."
+    },
+    {
+      "id": "bf-2",
+      "facet": "brief",
+      "title": "Validate Transition",
+      "subtitle": "pure domain guard",
+      "kind": "flow",
+      "locked": false,
+      "struck": false,
+      "revised": true,
+      "aiAnswer": "Pure domain validation enforces valid presets and non-negative remaining seconds."
+    },
+    {
+      "id": "bf-3",
+      "facet": "brief",
+      "title": "Apply Mutation",
+      "subtitle": "state update",
+      "kind": "flow",
+      "locked": true,
+      "struck": false,
+      "aiAnswer": "Core state transition locked as invariant."
+    },
+    {
+      "id": "bf-4",
+      "facet": "brief",
+      "title": "Render & Emit Feedback",
+      "subtitle": "MM:SS + session count + copy",
+      "kind": "flow",
+      "locked": false,
+      "struck": false,
+      "revised": true,
+      "aiAnswer": "Updates live MM:SS countdown, session counter, telemetry ring buffer, and inline caption."
+    }
+  ],
+  "flowEdges": [
+    {
+      "id": "fe-1",
+      "source": "bf-1",
+      "target": "bf-2",
+      "label": "trigger"
+    },
+    {
+      "id": "fe-2",
+      "source": "bf-2",
+      "target": "bf-3",
+      "label": "valid"
+    },
+    {
+      "id": "fe-3",
+      "source": "bf-3",
+      "target": "bf-4",
+      "label": "done"
+    }
+  ],
+  "archNodes": [
+    {
+      "id": "ar-1",
+      "facet": "arch",
+      "title": "Client View & Orchestrator",
+      "subtitle": "index.html + UI adapter",
+      "group": "Browser",
+      "kind": "arch",
+      "locked": false,
+      "struck": false,
+      "revised": true,
+      "aiAnswer": "Renders live MM:SS countdown, preset controls, session counter, and inline status; delegates logic to pure domain module."
+    },
+    {
+      "id": "ar-2",
+      "facet": "arch",
+      "title": "Local Runtime",
+      "subtitle": "server.mjs",
+      "group": "Host",
+      "kind": "arch",
+      "locked": true,
+      "struck": false,
+      "aiAnswer": "Read-only static host with WebSocket live reload."
+    },
+    {
+      "id": "ar-3",
+      "facet": "arch",
+      "title": "Diff Guard Sandbox",
+      "subtitle": "src/__studio_preview__/",
+      "group": "Isolation",
+      "kind": "arch",
+      "locked": true,
+      "struck": false,
+      "aiAnswer": "Prevents destructive overwrites on root repository."
+    },
+    {
+      "id": "ar-4",
+      "facet": "arch",
+      "title": "Pure Timer Domain",
+      "subtitle": "src/domain/timer.mjs",
+      "group": "Domain",
+      "kind": "arch",
+      "locked": false,
+      "struck": false,
+      "revised": true,
+      "aiAnswer": "Zero-dependency pure state reducer, preset definitions (25m/5m/15m), MM:SS formatter, and idempotent session counter rules."
+    },
+    {
+      "id": "ar-5",
+      "facet": "arch",
+      "title": "Node Unit Test Suite",
+      "subtitle": "test/timer.test.mjs (node --test)",
+      "group": "Verification",
+      "kind": "arch",
+      "locked": false,
+      "struck": false,
+      "revised": true,
+      "aiAnswer": "Native Node unit tests verifying presets, MM:SS countdown formatting, state transitions, and session counter increments."
+    }
+  ],
+  "archEdges": [
+    {
+      "id": "ae-1",
+      "source": "ar-1",
+      "target": "ar-2",
+      "label": "assets",
+      "protocol": "HTTP"
+    },
+    {
+      "id": "ae-2",
+      "source": "ar-2",
+      "target": "ar-3",
+      "label": "watch",
+      "protocol": "WS"
+    },
+    {
+      "id": "ae-3",
+      "source": "ar-1",
+      "target": "ar-4",
+      "label": "imports",
+      "protocol": "ESM"
+    },
+    {
+      "id": "ae-4",
+      "source": "ar-5",
+      "target": "ar-4",
+      "label": "tests",
+      "protocol": "node:test"
+    }
+  ],
+  "crossAppNodes": [
+    {
+      "id": "xa-1",
+      "facet": "crossapp",
+      "title": "Web / Mobile App",
+      "subtitle": "client UI + local state",
+      "group": "APP / CLIENT",
+      "kind": "arch",
+      "locked": true,
+      "struck": false
+    },
+    {
+      "id": "xa-2",
+      "facet": "crossapp",
+      "title": "API / BFF Gateway",
+      "subtitle": "auth + idempotency key",
+      "group": "API / BFF",
+      "kind": "arch",
+      "locked": false,
+      "struck": false
+    },
+    {
+      "id": "xa-3",
+      "facet": "crossapp",
+      "title": "Core Domain Service",
+      "subtitle": "transaction + outbox",
+      "group": "CORE DOMAIN",
+      "kind": "arch",
+      "locked": true,
+      "struck": false
+    },
+    {
+      "id": "xa-4",
+      "facet": "crossapp",
+      "title": "Outbox Worker",
+      "subtitle": "retry + DLQ replay",
+      "group": "ASYNC WORKER",
+      "kind": "arch",
+      "locked": false,
+      "struck": false
+    },
+    {
+      "id": "xa-5",
+      "facet": "crossapp",
+      "title": "External App / Channel",
+      "subtitle": "webhook / ERP sync",
+      "group": "EXTERNAL APP",
+      "kind": "arch",
+      "locked": false,
+      "struck": false
+    }
+  ],
+  "crossAppEdges": [
+    {
+      "id": "xe-1",
+      "source": "xa-1",
+      "target": "xa-2",
+      "label": "command",
+      "protocol": "HTTP"
+    },
+    {
+      "id": "xe-2",
+      "source": "xa-2",
+      "target": "xa-3",
+      "label": "apply",
+      "protocol": "RPC"
+    },
+    {
+      "id": "xe-3",
+      "source": "xa-3",
+      "target": "xa-4",
+      "label": "outbox.emit",
+      "protocol": "Event"
+    },
+    {
+      "id": "xe-4",
+      "source": "xa-4",
+      "target": "xa-5",
+      "label": "notify",
+      "protocol": "Webhook"
+    }
+  ],
+  "techDecisions": [
+    {
+      "id": "td-sync",
+      "facet": "crossapp",
+      "topic": "Cross-App Communication",
+      "question": "How should state mutations propagate to downstream apps and external channels?",
+      "impact": "Determines coupling, retry safety, and duplicate-delivery risk across apps.",
+      "options": [
+        {
+          "id": "outbox",
+          "label": "Transactional Outbox + Event",
+          "summary": "Write state & event atomically; async worker guarantees at-least-once delivery.",
+          "recommended": true
+        },
+        {
+          "id": "sync-http",
+          "label": "Direct Sync HTTP Call",
+          "summary": "Simpler initial path, but partial failures leave cross-app state inconsistent."
+        }
+      ],
+      "selectedOptionId": "outbox",
+      "locked": true,
+      "struck": false
+    },
+    {
+      "id": "td-idemp",
+      "facet": "data",
+      "topic": "Idempotency & Concurrency",
+      "question": "How are duplicate requests or retried webhooks deduplicated?",
+      "impact": "Prevents double-writes and out-of-order overwrites under retries.",
+      "options": [
+        {
+          "id": "key-version",
+          "label": "Idempotency Key + Version Check",
+          "summary": "Unique (tenant, source, event_id) dedup table + optimistic version guard.",
+          "recommended": true
+        },
+        {
+          "id": "client-lock",
+          "label": "Client Disable Only",
+          "summary": "Prevents accidental double-clicks only; unsafe for network retries."
+        }
+      ],
+      "selectedOptionId": "key-version",
+      "locked": false,
+      "struck": false
+    },
+    {
+      "id": "td-boundary",
+      "facet": "arch",
+      "topic": "Code Framework & Write Policy",
+      "question": "Which architectural boundary governs AI edits during Production?",
+      "impact": "Protects shared contracts and core runtime files from unintended refactors.",
+      "options": [
+        {
+          "id": "layered",
+          "label": "Domain-First Layered Modules",
+          "summary": "Isolate UI, orchestration, pure domain logic, and I/O adapters behind typed contracts.",
+          "recommended": true
+        },
+        {
+          "id": "single-file",
+          "label": "Single-Module Prototype",
+          "summary": "Fastest for throwaway demos; harder to evolve across multiple apps."
+        }
+      ],
+      "selectedOptionId": "layered",
+      "locked": true,
+      "struck": false
+    }
+  ],
+  "entities": [
+    {
+      "id": "ent-session",
+      "name": "SessionState",
+      "scope": "in-memory",
+      "fields": [
+        {
+          "id": "df-1",
+          "name": "id",
+          "type": "string",
+          "pk": true,
+          "locked": true,
+          "struck": false,
+          "aiAnswer": "Primary session identifier."
+        },
+        {
+          "id": "df-2",
+          "name": "heartbeats",
+          "type": "int >= 0",
+          "locked": true,
+          "struck": false,
+          "aiAnswer": "Non-negative display counter."
+        },
+        {
+          "id": "df-3",
+          "name": "resets_count",
+          "type": "int >= 0",
+          "locked": false,
+          "struck": false,
+          "aiAnswer": "Monotonic reset counter."
+        },
+        {
+          "id": "df-4",
+          "name": "last_reset_at",
+          "type": "ISO-8601?",
+          "locked": false,
+          "struck": false,
+          "aiAnswer": "UTC timestamp for deterministic logs."
+        },
+        {
+          "id": "df-9",
+          "name": "preset",
+          "type": "'focus_25m'|'short_break_5m'|'long_break_15m'",
+          "locked": false,
+          "struck": false,
+          "revised": true,
+          "aiAnswer": "Active timer preset mapping to 1500s / 300s / 900s."
+        },
+        {
+          "id": "df-10",
+          "name": "status",
+          "type": "'idle'|'running'|'paused'|'completed'",
+          "locked": false,
+          "struck": false,
+          "revised": true,
+          "aiAnswer": "Deterministic countdown lifecycle state."
+        },
+        {
+          "id": "df-11",
+          "name": "remaining_sec",
+          "type": "int >= 0",
+          "locked": false,
+          "struck": false,
+          "revised": true,
+          "aiAnswer": "Remaining countdown seconds formatted as MM:SS."
+        },
+        {
+          "id": "df-12",
+          "name": "completed_sessions",
+          "type": "int >= 0",
+          "locked": false,
+          "struck": false,
+          "revised": true,
+          "aiAnswer": "Completed 25m Focus session counter; increments once per completed focus cycle."
+        }
+      ]
+    },
+    {
+      "id": "ent-event",
+      "name": "TelemetryEvent",
+      "scope": "ring buffer",
+      "fields": [
+        {
+          "id": "df-5",
+          "name": "event_id",
+          "type": "string",
+          "pk": true,
+          "locked": true,
+          "struck": false,
+          "aiAnswer": "Unique event record key."
+        },
+        {
+          "id": "df-6",
+          "name": "session_id",
+          "type": "string",
+          "fk": true,
+          "locked": true,
+          "struck": false,
+          "aiAnswer": "Foreign key to SessionState.id."
+        },
+        {
+          "id": "df-7",
+          "name": "event_type",
+          "type": "'start'|'pause'|'reset'|'preset_change'|'complete'",
+          "locked": false,
+          "struck": false,
+          "revised": true,
+          "oldType": "'ping'|'reset'",
+          "aiAnswer": "Discriminated timer lifecycle event union."
+        },
+        {
+          "id": "df-8",
+          "name": "prev_value",
+          "type": "int",
+          "locked": false,
+          "struck": false,
+          "aiAnswer": "Snapshot captured before mutation (e.g. remaining_sec)."
+        }
+      ]
+    }
+  ],
+  "entityEdges": [
+    {
+      "id": "ee-1",
+      "source": "ent-session",
+      "target": "ent-event",
+      "sourceHandle": "df-1-source",
+      "targetHandle": "df-6-target",
+      "label": "1 : N"
+    }
+  ],
+  "excluded": [],
+  "updatedAt": "2026-12-19T18:55:20.604Z"
+}

@@ -3,22 +3,98 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>seaotter-focus-timer</title>
-    <style>
-      :root { color-scheme: light; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f8f9fa; color: #18181b; }
-      main { max-width: 520px; width: calc(100% - 32px); background: #fff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 28px; box-sizing: border-box; }
-      .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: #2563eb; margin-bottom: 12px; }
-      .dot { width: 7px; height: 7px; border-radius: 999px; background: #2563eb; }
-      h1 { margin: 0 0 8px; font-size: 20px; font-weight: 650; letter-spacing: -0.02em; }
-      p { margin: 0; font-size: 13px; line-height: 1.55; color: #52525b; }
-    </style>
+    <title>Focus Timer · SeaOtter</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318181B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='13' r='8'/%3E%3Cpath d='M12 9v4l2.5 1.5'/%3E%3Cpath d='M9 2h6'/%3E%3Cpath d='M12 2v3'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/ui/styles.css" />
   </head>
   <body>
-    <main>
-      <div class="tag"><span class="dot"></span>Onlook Studio Ready</div>
-      <h1>seaotter-focus-timer</h1>
-      <p>Minimalist Pomodoro Focus Timer and Session Analytics</p>
+    <main id="focus-timer-app" class="app-shell">
+      <section class="card" aria-label="Focus Timer">
+        <header class="card-header">
+          <div class="brand-group">
+            <span class="module-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="13" r="8" />
+                <path d="M12 9v4l2.5 1.5" />
+                <path d="M9 2h6" />
+                <path d="M12 2v3" />
+              </svg>
+            </span>
+            <div class="brand-meta">
+              <h1 class="brand-title">Focus Timer</h1>
+              <p class="brand-subtitle">Pomodoro countdown &amp; session counter</p>
+            </div>
+          </div>
+
+          <span class="status-badge" data-el="status-badge" data-status="idle">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-el="status-label">Idle</span>
+          </span>
+        </header>
+
+        <div class="preset-rail" role="group" aria-label="Timer presets" data-el="preset-rail">
+          <button type="button" class="preset-btn" data-preset="focus_25m" aria-pressed="true">25m Focus</button>
+          <button type="button" class="preset-btn" data-preset="short_break_5m" aria-pressed="false">5m Short Break</button>
+          <button type="button" class="preset-btn" data-preset="long_break_15m" aria-pressed="false">15m Long Break</button>
+        </div>
+
+        <div class="timer-stage">
+          <div class="preset-caption" data-el="preset-caption">25m Focus</div>
+          <div class="countdown-readout" data-el="countdown" role="timer" aria-live="off">25:00</div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" data-el="progress-fill"></div>
+          </div>
+
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" data-el="toggle-btn">Start Focus</button>
+            <button type="button" class="btn btn-secondary" data-el="reset-btn" disabled>Reset</button>
+          </div>
+        </div>
+
+        <div class="feedback-bar" data-el="feedback-bar" data-tone="neutral" role="status" aria-live="polite">
+          <div class="feedback-left">
+            <span class="feedback-indicator" aria-hidden="true"></span>
+            <span class="feedback-text" data-el="feedback-text">Ready for input</span>
+          </div>
+          <span class="mono-tag" data-el="session-id" title="Immutable Session ID"></span>
+        </div>
+      </section>
+
+      <section class="metrics-grid" aria-label="Session metrics">
+        <article class="metric-card">
+          <span class="metric-label">Focus Sessions</span>
+          <span class="metric-value" data-el="sessions-count">0</span>
+          <span class="metric-sub">Completed 25m cycles</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Heartbeats</span>
+          <span class="metric-value" data-el="heartbeats-count">0</span>
+          <span class="metric-sub">Elapsed countdown ticks</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Resets</span>
+          <span class="metric-value" data-el="resets-count">0</span>
+          <span class="metric-sub">Manual interval resets</span>
+        </article>
+      </section>
+
+      <section class="card ledger-card" aria-label="Telemetry & Outbox">
+        <div class="ledger-header">
+          <h2 class="section-title">Telemetry &amp; Outbox</h2>
+          <div class="ledger-meta">
+            <span class="outbox-pill" data-el="outbox-badge">Outbox 0 synced</span>
+          </div>
+        </div>
+        <ul class="telemetry-list" data-el="telemetry-list">
+          <li class="telemetry-empty">No lifecycle events yet — press Start or switch a preset.</li>
+        </ul>
+        <div class="shortcut-hint">
+          <span>Shortcuts: <span class="kbd">Space</span> Start/Pause · <span class="kbd">R</span> Reset · <span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> Presets</span>
+          <span>Read-only host · Client domain</span>
+        </div>
+      </section>
     </main>
+
+    <script type="module" src="/src/ui/app.mjs"></script>
   </body>
 </html>

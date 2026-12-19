@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node server.mjs",
-    "typecheck": "node --check server.mjs"
+    "test": "node --test",
+    "typecheck": "node --check server.mjs src/contracts/timerContracts.mjs src/domain/timer.mjs src/orchestration/outboxWorker.mjs src/orchestration/timerService.mjs src/ui/app.mjs test/timer.test.mjs"
   }
 }
